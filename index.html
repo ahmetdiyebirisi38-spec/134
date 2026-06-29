@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmet'in Kozmik İletişim & Eğlence Merkezi</title>
+  
+  <!-- PWA için Manifest Bağlantısı (Uygulama İndirme Altyapısı) -->
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkFobWV0J2luIEtvem1payBVenF5aSIsCiAgInNob3J0X25hbWUiOiAiS296bWlrVXpheSIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGEwZTFjIiwKICAidGhlbWVfY29sb3IiOiAiIzAwZjJmZSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImh0dHBzOi8vY2RuLWljb25zLXBuZy5mbGF0aWNvbi5jb20vNTEyLzIwNDMvMjA0MzI5Ni5wbmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0=">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(rgba(6, 8, 16, 0.92), rgba(10, 14, 28, 0.98)), 
+                  url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* PWA İNDİRME BANNERI */
+    .pwa-banner {
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #0f172a;
+      padding: 10px 20px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+    }
+    .pwa-btn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 6px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .pwa-btn:hover { background: #1e293b; }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(8, 12, 24, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid #00f2fe;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 242, 254, 0.25);
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav h2 {
+      color: #00f2fe;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+    }
+
+    nav .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    nav div a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    nav div a:hover, nav div a.admin-nav-link {
+      color: #e94560;
+      text-shadow: 0 0 10px #e94560;
+    }
+
+    nav div a.admin-nav-link {
+      border: 1px solid #e94560;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(233, 69, 96, 0.15);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 15px 30px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(45deg, #00f2fe, #e94560, #38ef7d);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cosmicGlow 8s linear infinite;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    @keyframes cosmicGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-top: 15px;
+    }
+
+    /* KART TASARIMLARI */
+    .space-card {
+      background: rgba(9, 12, 24, 0.85);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 30px 0;
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    .section-title {
+      color: #00f2fe;
+      font-size: 26px;
+      margin-bottom: 25px;
+      text-align: center;
+      text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    }
+
+    /* YÖNETİCİ PANELİ */
+    .admin-panel {
+      border: 2px dashed #e94560;
+      background: rgba(233, 69, 96, 0.04);
+      display: none;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .admin-box {
+      background: rgba(255,255,255,0.02);
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .admin-box h4 { color: #e94560; margin-bottom: 10px; }
+
+    input, textarea, select {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 15px;
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .action-btn {
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      text-align: center;
+    }
+
+    .admin-btn { background: linear-gradient(135deg, #e94560, #9b00e8); color: white; }
+    .admin-btn:hover { box-shadow: 0 0 15px #e94560; }
+
+    /* SOHBET ALANI */
+    .chat-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      height: 580px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 242, 254, 0.25);
+    }
+
+    .chat-sidebar {
+      background: rgba(7, 9, 18, 0.98);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .avatar-selector { display: flex; gap: 5px; }
+    .avatar-btn {
+      font-size: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-btn.selected { border-color: #e94560; background: rgba(233, 69, 96, 0.2); }
+
+    .bot-directory {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 12px;
+    }
+    .bot-directory h5 { color: #e94560; margin-bottom: 5px; }
+    .bot-item { padding: 3px 0; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.02); }
+    .bot-item strong { color: #38ef7d; }
+
+    .chat-main { display: flex; flex-direction: column; background: rgba(5, 7, 12, 0.98); }
+    .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+    .msg-bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+    .msg-bubble.incoming { background: rgba(255, 255, 255, 0.06); align-self: flex-start; border-left: 4px solid #00f2fe; }
+    .msg-bubble.outgoing { background: rgba(233, 69, 96, 0.18); align-self: flex-end; border-right: 4px solid #e94560; }
+    .msg-info { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; font-weight: bold; }
+    .msg-bubble.incoming .msg-sender { color: #00f2fe; }
+    .msg-bubble.outgoing .msg-sender { color: #e94560; }
+
+    .chat-bar { display: flex; gap: 8px; padding: 15px; background: rgba(10, 14, 28, 0.95); flex-wrap: wrap; }
+    #chat-name { width: 100px; }
+    #chat-email { width: 160px; }
+    #chat-msg { flex: 1; min-width: 150px; }
+    .send-btn { background: #00f2fe; color: #0f172a; }
+
+    /* HABERLER */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .news-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 14px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+    .news-card:hover {
+      border-color: #38ef7d;
+      transform: translateY(-5px);
+    }
+    .news-card h3 { color: #38ef7d; margin-bottom: 10px; font-size: 18px; }
+    .news-card p { color: #94a3b8; font-size: 14px; line-height: 1.5; }
+    .news-date { display: inline-block; margin-top: 15px; font-size: 11px; color: #64748b; font-weight: bold; }
+
+    /* İLETİŞİM */
+    .contact-form { max-width: 500px; margin: 0 auto; }
+    .inbox-container { margin-top: 15px; max-height: 250px; overflow-y: auto; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; }
+    .inbox-item { background: rgba(255,255,255,0.03); padding: 10px; border-radius: 6px; margin-bottom: 8px; border-left: 3px solid #38ef7d; font-size: 12px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 15px; justify-content: center; text-align: center; }
+      .hero h1 { font-size: 32px; }
+      .chat-container { grid-template-columns: 1fr; height: 500px; }
+      .chat-sidebar { display: none; }
+      #chat-name, #chat-email { width: 100%; }
+      .chat-bar { flex-direction: column; }
+      .action-btn { width: 100%; }
+    }
+
+    footer { text-align: center; padding: 30px; color: #475569; border-top: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- PWA UYGULAMA İNDİRME ALANI -->
+  <div class="pwa-banner" id="pwa-install-banner">
+    <span>📱 Uygulamayı ana ekranına indirip tam ekran premium deneyimi yaşa!</span>
+    <button class="pwa-btn" onclick="installApp()">Uygulamayı İndir</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h2 id="site-nav-title">🌌 Ahmet'in Eğlence & Komuta Merkezi</h2>
+    <div class="nav-links">
+      <a href="#yazilar">Haberler</a>
+      <a href="#telsiz">Sohbet Odası</a>
+      <a href="#iletisim">İletişim</a>
+      <a href="#" class="admin-nav-link" onclick="loginAsAdmin(event)">🛠️ Yönetici Paneli</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <!-- HERO -->
+    <div class="hero">
+      <h1 id="site-main-title">EĞLENEREK ÖĞRENEBİLDİĞİNİZ SOHBET ODASI</h1>
+      <p id="site-sub-title">Yepyeni gelişmiş oyun botları ve anlık komut yönetim sistemi ile harika zaman geçirin.</p>
+    </div>
+
+    <!-- YÖNETİCİ PANELİ -->
+    <div class="space-card admin-panel" id="admin-dashboard">
+      <h2 class="section-title" style="color: #e94560;">🛠️ Gelişmiş Üs Yönetim Paneli</h2>
+      <div class="admin-grid">
+        <div class="admin-box">
+          <h4>🌐 Tüm Site Görünümünü Değiştir</h4>
+          <input type="text" id="edit-nav-title" placeholder="Yeni Logo/Menü Başlığı">
+          <input type="text" id="edit-main-title" placeholder="Yeni Büyük Giriş Başlığı">
+          <input type="text" id="edit-sub-title" placeholder="Yeni Açıklama Metni">
+          <button class="action-btn admin-btn" onclick="updateSiteTexts()">Tüm Siteyi Güncelle ⚡</button>
+        </div>
+        <div class="admin-box">
+          <h4>🚫 Kullanıcı Engelleme Sistemi</h4>
+          <input type="text" id="ban-username" placeholder="Engellenecek Kullanıcı Adı">
+          <button class="action-btn admin-btn" style="background:#e94560;" onclick="banUser()">Kullanıcıyı Siteden Engelle ❌</button>
+          <div style="margin-top: 10px; font-size: 11px; color: #94a3b8;" id="banned-list-box">Engellenen kimse yok.</div>
+        </div>
+        <div class="admin-box">
+          <h4>📬 Üye Giriş Bilgileri & Gizli E-postalar</h4>
+          <div class="inbox-container" id="inbox-box"><p style="color:#64748b; font-size:11px;">Henüz giriş yapan üye verisi yok.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANLI SOHBET ODASI -->
+    <div class="space-card" id="telsiz">
+      <h2 class="section-title">Eğlenceli Sohbet & Bot Ekosistemi</h2>
+      
+      <div class="chat-container">
+        <!-- SOL PANEL -->
+        <div class="chat-sidebar">
+          <div class="profile-setup">
+            <h4 style="color:#00f2fe; font-size:12px;">Avatar Seçin:</h4>
+            <div class="avatar-selector">
+              <button class="avatar-btn selected" onclick="selectAvatar('🚀', this)">🚀</button>
+              <button class="avatar-btn" onclick="selectAvatar('🛸', this)">🛸</button>
+              <button class="avatar-btn" onclick="selectAvatar('🧑‍🚀', this)">🧑‍🚀</button>
+              <button class="avatar-btn" onclick="selectAvatar('👾', this)">👾</button>
+            </div>
+          </div>
+
+          <div class="bot-directory">
+            <h5>🤖 Bot Oyun & Komutları:</h5>
+            <div class="bot-item" style="color: #ff007f;"><strong>!sor [soru]</strong> -> Google'da Araştırır🔎</div>
+            <div class="bot-item"><strong>!mini-oyun</strong> -> Sayı oyunu başlatır.</div>
+            <div class="bot-item"><strong>!tahmin [x]</strong> -> Sayı tahmini yapar.</div>
+            <div class="bot-item"><strong>!tas-kagit-makas [x]</strong> -> Botla oynar.</div>
+            <div class="bot-item"><strong>!kelime</strong> -> Kelime yarışması.</div>
+            <div class="bot-item"><strong>!uzay</strong> -> Astronomi bilgisi.</div>
+          </div>
+        </div>
+
+        <!-- SAĞ PANEL -->
+        <div class="chat-main">
+          <div class="chat-messages" id="chat-box"></div>
+          <div class="chat-bar">
+            <input type="text" id="chat-name" placeholder="Kullanıcı Adı" value="Ziyaretçi">
+            <input type="email" id="chat-email" placeholder="Gizli E-posta Adresin">
+            <input type="text" id="chat-msg" placeholder="Mesajınız veya !sor komutu...">
+            <button class="send-btn action-btn" onclick="triggerMessageSend()">Gönder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HABERLER -->
+    <div class="space-card" id="yazilar">
+      <h2 class="section-title">Galaktik Gelişmeler</h2>
+      <div class="news-grid" id="blog-posts-container"></div>
+    </div>
+
+    <!-- İLETİŞİM -->
+    <div class="space-card" id="iletisim">
+      <h2 class="section-title">📬 İletişim Merkezi</h2>
+      <div class="contact-form">
+        <input type="text" id="form-name" placeholder="Adınız Soyadınız">
+        <input type="email" id="form-email" placeholder="E-posta Adresiniz (Opsiyonel)">
+        <textarea id="form-message" placeholder="Bize iletmek istediğiniz mesajınızı yazın..." style="height:120px;"></textarea>
+        <button class="action-btn send-btn" style="width:100%;" onclick="submitContactForm()">Formu Kaptan Ahmet'e Gönder 🚀</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Ahmet'in Süper Gelişmiş Komuta Üssü — Tüm Hakları Saklıdır ❤️</p>
+  </footer>
+
+  <script>
+    let activeAvatar = "🚀";
+    let isAdmin = false;
+    let targetGameNumber = null;
+    let currentWord = null;
+    let deferredPrompt;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSiteTexts(); loadChatMessages(); loadBlogPosts(); loadInbox(); updateBannedListBox();
+      
+      // PWA Kurulum Tetikleyicisi
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('pwa-install-banner').style.display = 'flex';
+      });
+    });
+
+    // PWA Uygulama Yükleme Fonksiyonu
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('Kullanıcı uygulamayı yükledi.');
+          }
+          document.getElementById('pwa-install-banner').style.display = 'none';
+          deferredPrompt = null;
+        });
+      }
+    }
+
+    function loadSiteTexts() {
+      if(localStorage.getItem("site_nav_title")) document.getElementById("site-nav-title").innerText = localStorage.getItem("site_nav_title");
+      if(localStorage.getItem("site_main_title")) document.getElementById("site-main-title").innerText = localStorage.getItem("site_main_title");
+      if(localStorage.getItem("site_sub-title")) document.getElementById("site-sub-title").innerText = localStorage.getItem("site_sub-title");
+    }
+
+    function updateSiteTexts() {
+      const navT = document.getElementById("edit-nav-title").value.trim();
+      const mainT = document.getElementById("edit-main-title").value.trim();
+      const subT = document.getElementById("edit-sub-title").value.trim();
+      if(navT) { localStorage.setItem("site_nav_title", navT); document.getElementById("site-nav-title").innerText = navT; }
+      if(mainT) { localStorage.setItem("site_main_title", mainT); document.getElementById("site-main-title").innerText = mainT; }
+      if(subT) { localStorage.setItem("site_sub-title", subT); document.getElementById("site-sub-title").innerText = subT; }
+      alert("Tüm site görünümü başarıyla güncellendi.");
+    }
+
+    function loginAsAdmin(event) {
+      event.preventDefault();
+      const password = prompt("Lütfen Üs Yönetici Şifresini Giriniz:");
+      if (password === "ahmet123") {
+        isAdmin = true;
+        document.getElementById("admin-dashboard").style.display = "block";
+        alert("Tam yetkili yönetim paneli aktif edildi!");
+        window.location.href = "#admin-dashboard";
+      } else { alert("Hatalı Giriş!"); }
+    }
+
+    // ENGELLLEME SİSTEMİ
+    function banUser() {
+      const username = document.getElementById("ban-username").value.trim();
+      if(!username) return;
+      let bannedUsers = JSON.parse(localStorage.getItem("banned_users")) || [];
+      if(!bannedUsers.includes(username.toLowerCase())) {
+        bannedUsers.push(username.toLowerCase());
+        localStorage.setItem("banned_users", JSON.stringify(bannedUsers));
+        alert(`${username} kullanıcısı siteden başarıyla engellendi!`);
+      }
+      document.getElementById("ban-username").value = "";
+      updateBannedListBox();
+    }
+
+    function updateBannedListBox() {
+      const box = document.getElementById("banned-list-box");
+      let bannedUsers = JSON.parse(localStorage.getItem("banned_users")) || [];
+      if(bannedUsers.length === 0) { box.innerText = "Engellenen kimse yok."; return; }
+      box.innerHTML = "<strong>Engellenenler:</strong> " + bannedUsers.join(", ");
+    }
+
+    function selectAvatar(avatar, element) {
+      document.querySelectorAll('.avatar-btn').forEach(btn => btn.classList.remove('selected'));
+      element.classList.add('selected');
+      activeAvatar = avatar;
+    }
+
+    function submitContactForm() {
+      const name = document.getElementById("form-name").value.trim();
+      const email = document.getElementById("form-email").value.trim();
+      const msg = document.getElementById("form-message").value.trim();
+      if(!name || !msg) { alert("Lütfen adınızı ve mesajınızı doldurun!"); return; }
+      const inbox = JSON.parse(localStorage.getItem("site_inbox")) || [];
+      inbox.push({ name, email, msg, date: new Date().toLocaleString() });
+      localStorage.setItem("site_inbox", JSON.stringify(inbox));
+      alert("Mesajınız iletildi!");
+      document.getElementById("form-name").value = ""; document.getElementById("form-email").value = ""; document.getElementById("form-message").value = "";
+      loadInbox();
+    }
+
+    function loadInbox() {
+      const container = document.getElementById("inbox-box");
+      const inbox = JSON.parse(localStorage.getItem("site_inbox")) || [];
+      if(inbox.length === 0) return;
+      container.innerHTML = "";
+      inbox.reverse().forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("inbox-item");
+        div.innerHTML = `<strong>Gönderen:</strong> ${item.name} (${item.email || 'E-posta Yok'})<br><strong>Mesaj/Giriş:</strong> ${item.msg} <br><small style="color:#64748b;">${item.date}</small>`;
+        container.appendChild(div);
+      });
+    }
+
+    // PREMIUM ENTEGRE HABERLER
+    function loadBlogPosts() {
+      const container = document.getElementById("blog-posts-container");
+      container.innerHTML = "";
+      const defaultPosts = [
+        {title: "☀️ Güneş'in Gizemli Katmanları Keşfediliyor", content: "Bilim insanları Güneş'in en dış katmanı olan Korona'nın (Taç küre) neden iç katmanlardan binlerce kat daha sıcak olduğunu çözmek için yeni bir uzay sondası gönderiyor. Kozmik gizem aydınlanıyor!", date: "29 Haziran 2026"},
+        {title: "🚴 Güvenli Bisiklet Teknolojileri Gelişiyor", content: "Yeni nesil akıllı bisikletler için geliştirilen siren ve led radar sistemleri sayesinde, arkadan yaklaşan araçlar artık 150 metre mesafeden fark edilebilecek. Trafikte tam güvenlik sağlanıyor.", date: "28 Haziran 2026"},
+        {title: "🚀 Galaksinin En Büyük Yıldızı: UY Scuti", content: "Gezegenimize binlerce ışık yılı uzaklıkta bulunan UY Scuti yıldızının içine tam 5 milyar tane Güneş sığabiliyor! Evrenin büyüklüğü karşısında büyülenmemek elde değil.", date: "25 Haziran 2026"}
+      ];
+      defaultPosts.forEach(post => {
+        const div = document.createElement("div");
+        div.classList.add("news-card");
+        div.innerHTML = `<h3>${post.title}</h3><p>${post.content}</p><span class="news-date">📅 ${post.date}</span>`;
+        container.appendChild(div);
+      });
+    }
+
+    // --- GELİŞMİŞ PREMIUM SOHBET ODASI ---
+    function loadChatMessages() {
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML = "";
+      const history = JSON.parse(localStorage.getItem("cosmic_chat_history")) || [];
+      history.forEach(msg => {
+        const bubble = document.createElement("div");
+        bubble.classList.add("msg-bubble", msg.type);
+        // E-posta bilgisi sohbette asla gösterilmez, sadece isim basılır.
+        bubble.innerHTML = `<div class="msg-info"><span class="msg-sender">${msg.avatar} ${msg.sender}</span></div><div>${msg.text}</div>`;
+        chatBox.appendChild(bubble);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function saveMessage(sender, avatar, text, type) {
+      const history = JSON.parse(localStorage.getItem("cosmic_chat_history")) || [];
+      history.push({ sender, avatar, text, type });
+      localStorage.setItem("cosmic_chat_history", JSON.stringify(history));
+      loadChatMessages();
+    }
+
+    function triggerMessageSend() {
+      const name = document.getElementById("chat-name").value.trim();
+      const email = document.getElementById("chat-email").value.trim();
+      const msgInput = document.getElementById("chat-msg");
+      const message = msgInput.value.trim();
+      
+      if (!name || !message) { alert("Lütfen adınızı ve mesajınızı yazın!"); return; }
+      if (!email) { alert("Premium deneyim için e-posta adresi girilmesi zorunludur!"); return; }
+
+      // ENGELLENME KONTROLÜ
+      let bannedUsers = JSON.parse(localStorage.getItem("banned_users")) || [];
+      if(bannedUsers.includes(name.toLowerCase())) {
+        alert("Sohbet odasına erişiminiz sistem yöneticisi (Kaptan Ahmet) tarafından engellenmiştir!");
+        msgInput.value = "";
+        return;
+      }
+
+      // Kullanıcının e-postasını diğer insanlardan gizleyip sadece Yönetici Paneline (Inbox) kaydetme
+      const inbox = JSON.parse(localStorage.getItem("site_inbox")) || [];
+      inbox.push({ name: name, email: email, msg: `Sohbete katıldı ve mesaj attı: "${message}"`, date: new Date().toLocaleString() });
+      localStorage.setItem("site_inbox", JSON.stringify(inbox));
+      loadInbox();
+
+      saveMessage(name, activeAvatar, message, "outgoing");
+      msgInput.value = "";
+      setTimeout(() => { handleBotResponses(message, name); }, 600);
+    }
+
+    function handleBotResponses(userMsg, userName) {
+      const args = userMsg.split(" ");
+      const command = args[0].toLowerCase();
+
+      if (command === "!sor") {
+        const query = args.slice(1).join(" ");
+        if (!query) {
+          saveMessage("Arama Motoru Botu", "🔍", "Lütfen araştırmak istediğiniz soruyu yazın!", "incoming");
+          return;
+        }
+        saveMessage("Arama Motoru Botu", "🔍", `🚀 <strong>"${query}"</strong> sorusu araştırılıyor... Google arama sayfası yeni sekmede açıldı!`, "incoming");
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, "_blank");
+      }
+      else if (command === "!yardim") {
+        saveMessage("Robot Yardımcı", "🤖", `Komutlar:<br><strong style="color:#ff007f;">!sor [sorunuz]</strong><br><strong>!mini-oyun</strong>, <strong>!tas-kagit-makas</strong>, <strong>!uzay</strong>`, "incoming");
+      }
+      else if (command === "!mini-oyun") {
+        targetGameNumber = Math.floor(Math.random() * 20) + 1;
+        saveMessage("Oyun Botu", "🎮", "1 ile 20 arasında sayı tuttum! Tahmin etmek için <code>!tahmin [sayı]</code> yazın.", "incoming");
+      } 
+      else if (command === "!tahmin") {
+        const guess = parseInt(args[1]);
+        if (targetGameNumber === null) { saveMessage("Oyun Botu", "🎮", "Önce <code>!mini-oyun</code> yazmalısın.", "incoming"); }
+        else if (guess === targetGameNumber) {
+          saveMessage("Oyun Botu", "🎉", `Doğru! Sayı ${targetGameNumber} idi. Kazandın! 🏆`, "incoming");
+          targetGameNumber = null;
+        } else {
+          saveMessage("Oyun Botu", "🎮", guess < targetGameNumber ? "Daha BÜYÜK bir sayı! ⬆️" : "Daha KÜÇÜK bir sayı! ⬇️", "incoming");
+        }
+      }
+      else if (command === "!tas-kagit-makas") {
+        const userChoice = args[1] ? args[1].toLowerCase() : "";
+        const options = ["taş", "kağıt", "makas"];
+        const botChoice = options[Math.floor(Math.random() * 3)];
+        if(!options.includes(userChoice)) {
+          saveMessage("Oyun Botu", "🎮", "Örn: <code>!tas-kagit-makas taş</code>", "incoming");
+        } else {
+          let result = userChoice === botChoice ? "Berabere! 🤝" : ((userChoice === "taş" && botChoice === "makas") || (userChoice === "kağıt" && botChoice === "taş") || (userChoice === "makas" && botChoice === "kağıt") ? "Sen kazandın! 🎉" : "Ben kazandım! 🤖");
+          saveMessage("Oyun Botu", "🎮", `Sen: ${userChoice} | Ben: ${botChoice}<br>💥 ${result}`, "incoming");
+        }
+      }
+      else if (command === "!kelime") {
+        const words = [{eng: "space", tr: "uzay"}, {eng: "star", tr: "yıldız"}];
+        currentWord = words[Math.floor(Math.random() * words.length)];
+        saveMessage("Öğrenme Botu", "🇬🇧", `Anlamı nedir: <strong>"${currentWord.eng}"</strong>?`, "incoming");
+      }
+      else if (command === "!uzay") {
+        saveMessage("Astronomi Botu", "🪐", "Güneş'in içerisine tam 1.3 milyon tane Dünya sığabilir! ☀️", "incoming");
+      }
+      else if (currentWord && userMsg.toLowerCase() === currentWord.tr) {
+        saveMessage("Öğrenme Botu", "🎉", `Harika! **"${currentWord.eng}"** = **"${currentWord.tr}"**!`, "incoming");
+        currentWord = null;
+      }
+    }
+
+    document.getElementById("chat-msg").addEventListener("keyup", function(e) { if (e.key === "Enter") triggerMessageSend(); });
+  </script>
+</body>
+</html>
